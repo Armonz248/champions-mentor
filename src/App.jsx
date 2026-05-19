@@ -210,6 +210,7 @@ export default function App() {
             onDeleteTeam={deleteTeam}
             onRenameTeam={renameTeam}
             onAnalyze={openProfile}
+            format={format}
           />
         )}
         {tab === 'analysis' && <TeamAnalysis team={team} format={format} />}

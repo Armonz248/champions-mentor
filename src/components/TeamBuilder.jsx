@@ -37,16 +37,46 @@ const STAT_LABELS = {
   'special-attack': 'Sp. Atk', 'special-defense': 'Sp. Def', speed: 'Speed',
 }
 
+function capMove(s) {
+  return s ? s.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') : ''
+}
+
+function toShowdown(team) {
+  return team.filter(Boolean).map(slot => {
+    const { pokemon, ability, nature, item, moves } = slot
+    const name = capitalize(pokemon.name)
+    const lines = [item ? `${name} @ ${item}` : name]
+    lines.push(`Ability: ${capitalize(ability)}`)
+    lines.push(`Nature: ${capitalize(nature)}`)
+    moves.filter(Boolean).forEach(m => lines.push(`- ${capMove(m)}`))
+    return lines.join('\n')
+  }).join('\n\n')
+}
+
+function toAIPrompt(team, format) {
+  const filled = team.filter(Boolean)
+  const teamText = filled.map((slot, i) => {
+    const { pokemon, ability, nature, item, moves } = slot
+    const name = capitalize(pokemon.name)
+    const moveList = moves.filter(Boolean).map(capMove).join(', ') || 'No moves set'
+    return `${i + 1}. ${name}${item ? ` @ ${item}` : ''}\n   Ability: ${capitalize(ability)} | Nature: ${capitalize(nature)}\n   Moves: ${moveList}`
+  }).join('\n\n')
+  return `I'm building a Pokemon Champions ${format} team and would like feedback. Here's my current roster:\n\n${teamText}\n\nCan you analyze this team's strengths and weaknesses, and suggest improvements for competitive play?`
+}
+
 export default function TeamBuilder({
   lang, team, setTeam, box, setBox,
   teams, activeTeamId, onSwitchTeam, onNewTeam, onDeleteTeam, onRenameTeam,
-  onAnalyze,
+  onAnalyze, format,
 }) {
   const t = ui[lang]
   const [expandedSlot, setExpandedSlot]   = useState(null)
   const [addingToSlot, setAddingToSlot]   = useState(null)
   const [editingTeamId, setEditingTeamId] = useState(null)
   const [editNameValue, setEditNameValue] = useState('')
+  const [showExport, setShowExport]       = useState(false)
+  const [exportMode, setExportMode]       = useState('showdown')
+  const [copied, setCopied]               = useState(false)
 
   function updateSlot(index, updates) {
     setTeam(prev => {
@@ -77,6 +107,14 @@ export default function TeamBuilder({
     })
     setExpandedSlot(addingToSlot)
     setAddingToSlot(null)
+  }
+
+  function copyExport() {
+    const text = exportMode === 'showdown' ? toShowdown(team) : toAIPrompt(team, format)
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
   }
 
   function startRename(teamObj) {
@@ -164,6 +202,58 @@ export default function TeamBuilder({
               />
         ))}
       </div>
+
+      {/* Export button */}
+      {team.some(Boolean) && (
+        <div className="mb-4">
+          <button
+            onClick={() => setShowExport(v => !v)}
+            className="text-xs text-gray-500 hover:text-indigo-400 transition-colors border border-gray-800 hover:border-indigo-700 rounded-lg px-3 py-1.5"
+          >
+            {showExport ? 'Hide Export' : '↗ Export Team'}
+          </button>
+        </div>
+      )}
+
+      {/* Export panel */}
+      {showExport && team.some(Boolean) && (
+        <div className="mb-6 bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex gap-1 bg-gray-800 rounded-lg p-0.5">
+              {[['showdown', 'Showdown'], ['prompt', 'AI Prompt']].map(([key, label]) => (
+                <button
+                  key={key}
+                  onClick={() => setExportMode(key)}
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
+                    exportMode === key ? 'bg-indigo-600 text-white' : 'text-gray-400 hover:text-white'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={copyExport}
+              className={`text-xs px-3 py-1.5 rounded-lg border transition-colors ${
+                copied
+                  ? 'border-green-700 text-green-400'
+                  : 'border-gray-700 text-gray-400 hover:text-white hover:border-gray-500'
+              }`}
+            >
+              {copied ? '✓ Copied' : 'Copy'}
+            </button>
+          </div>
+          <textarea
+            readOnly
+            value={exportMode === 'showdown' ? toShowdown(team) : toAIPrompt(team, format)}
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-xs text-gray-300 font-mono resize-none focus:outline-none"
+            rows={exportMode === 'showdown' ? Math.max(8, team.filter(Boolean).length * 6) : 12}
+          />
+          {exportMode === 'prompt' && (
+            <p className="text-xs text-gray-600">Paste this into Claude or any AI chat to get team feedback.</p>
+          )}
+        </div>
+      )}
 
       {addingToSlot !== null && (
         <PokemonPicker
