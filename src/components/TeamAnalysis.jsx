@@ -1,4 +1,5 @@
-import { analyzeDefensiveWeaknesses, analyzeRoles, analyzeSpeedTiers, analyzeOffensiveCoverage, analyzeTeamSynergy } from '../analysis'
+import { analyzeDefensiveWeaknesses, analyzeRoles, analyzeSpeedTiers, analyzeOffensiveCoverage, analyzeTeamSynergy, analyzeMetaThreats } from '../analysis'
+import AICoach from './AICoach'
 
 function capitalize(s) {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''
@@ -21,6 +22,7 @@ export default function TeamAnalysis({ team, format = 'doubles' }) {
   const speeds     = analyzeSpeedTiers(team)
   const coverage   = analyzeOffensiveCoverage(team)
   const synergy    = analyzeTeamSynergy(team)
+  const threats    = analyzeMetaThreats(team)
 
   const critical = weaknesses.filter(w => w.threatened >= 3)
   const concern  = weaknesses.filter(w => w.threatened === 2)
@@ -28,6 +30,9 @@ export default function TeamAnalysis({ team, format = 'doubles' }) {
 
   return (
     <div className="space-y-8">
+
+      {/* AI Coach */}
+      <AICoach team={team} format={format} />
 
       {/* Defensive weaknesses */}
       <section>
@@ -254,6 +259,24 @@ export default function TeamAnalysis({ team, format = 'doubles' }) {
         </section>
       )}
 
+      {/* Meta threats */}
+      {threats.length > 0 && (
+        <section>
+          <h2 className="text-lg font-semibold text-white mb-1">Common Threats to Watch</h2>
+          <p className="text-sm text-gray-400 mb-4">
+            Meta Pokemon that can exploit your team's current weaknesses.
+          </p>
+          <div className="space-y-2">
+            {threats.map(threat => (
+              <ThreatRow key={threat.name} threat={threat} />
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 mt-3">
+            Based on Pokemon commonly seen in competitive doubles. Restricted legendaries marked with [R].
+          </p>
+        </section>
+      )}
+
     </div>
   )
 }
@@ -330,5 +353,46 @@ function TypeBadge({ type }) {
   )
 }
 
-// useState needed in RoleRow — import it
+function ThreatRow({ threat }) {
+  const [open, setOpen] = useState(false)
+  const isRestricted = threat.note.startsWith('[Restricted]')
+  return (
+    <div className="bg-gray-900 border border-gray-800 rounded-xl p-3">
+      <div className="flex items-start gap-3">
+        <div className="flex-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-white text-sm font-medium capitalize">{threat.name.replace(/-/g, ' ')}</span>
+            {isRestricted && (
+              <span className="text-xs px-1.5 py-0.5 rounded bg-yellow-900/50 text-yellow-400 font-medium">R</span>
+            )}
+            <span className="text-xs text-gray-500">{threat.role}</span>
+            <div className="flex gap-1 ml-auto">
+              {threat.types.map(t => <TypeBadge key={t} type={t} />)}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-1 mt-2">
+            {threat.exploits.map(t => (
+              <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-red-900/40 text-red-300 capitalize">
+                exploits your {t} weakness
+              </span>
+            ))}
+          </div>
+          {open && (
+            <p className="text-xs text-indigo-300 mt-2 leading-relaxed">
+              {threat.note.replace('[Restricted] ', '')}
+            </p>
+          )}
+        </div>
+        <button
+          onClick={() => setOpen(o => !o)}
+          className="text-gray-600 hover:text-gray-300 text-xs transition-colors shrink-0 mt-0.5"
+        >
+          {open ? 'less' : 'info'}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// useState needed in RoleRow and ThreatRow — import it
 import { useState } from 'react'

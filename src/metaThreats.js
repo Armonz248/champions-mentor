@@ -1,0 +1,253 @@
+// Curated list of common competitive threats
+// Each entry drives the "Common Threats" section in Team Analysis
+// keyMoves should use kebab-case names matching moveTypes.js
+
+export const META_THREATS = [
+  // ── Support cornerstones ─────────────────────────────────────────────────
+  {
+    name: 'incineroar',
+    types: ['fire', 'dark'],
+    role: 'Intimidate support',
+    keyMoves: ['fake-out', 'flare-blitz', 'knock-off', 'parting-shot'],
+    note: 'Most common doubles support. Fake Out flinches on turn 1; Intimidate drops Attack on entry; Parting Shot passes another Intimidate.',
+  },
+  {
+    name: 'amoonguss',
+    types: ['grass', 'poison'],
+    role: 'Redirect + sleep',
+    keyMoves: ['rage-powder', 'spore', 'pollen-puff', 'clear-smog'],
+    note: 'Draws all attacks with Rage Powder while your attacker moves freely. Spore puts a threat to sleep. Very bulky.',
+  },
+  {
+    name: 'rillaboom',
+    types: ['grass'],
+    role: 'Grassy Surge + priority',
+    keyMoves: ['grassy-glide', 'wood-hammer', 'fake-out', 'u-turn'],
+    note: 'Sets Grassy Terrain on entry, powering up Grassy Glide priority. Fake Out + Grassy Glide is a strong opening turn.',
+  },
+  {
+    name: 'tornadus',
+    types: ['flying'],
+    role: 'Prankster tailwind',
+    keyMoves: ['tailwind', 'bleakwind-storm', 'taunt', 'protect'],
+    note: 'Sets Tailwind before opponents can react thanks to Prankster. Taunt shuts down opposing speed control.',
+  },
+  {
+    name: 'grimmsnarl',
+    types: ['dark', 'fairy'],
+    role: 'Prankster screens',
+    keyMoves: ['reflect', 'light-screen', 'thunder-wave', 'spirit-break'],
+    note: 'Sets Reflect or Light Screen with Prankster priority, halving damage for 5 turns. Very hard to stop.',
+  },
+  {
+    name: 'porygon2',
+    types: ['normal'],
+    role: 'Eviolite redirect tank',
+    keyMoves: ['follow-me', 'tri-attack', 'recover', 'trick-room'],
+    note: 'Extremely bulky with Eviolite. Follow Me redirects attacks; can set Trick Room. Hard to knock out in two hits.',
+  },
+  {
+    name: 'cresselia',
+    types: ['psychic'],
+    role: 'Trick Room support',
+    keyMoves: ['trick-room', 'lunar-blessing', 'psychic', 'helping-hand'],
+    note: 'Bulkiest Trick Room setter in the game. Lunar Blessing heals the team mid-battle. Very hard to one-shot.',
+  },
+  {
+    name: 'whimsicott',
+    types: ['grass', 'fairy'],
+    role: 'Prankster speed control',
+    keyMoves: ['tailwind', 'encore', 'moonblast', 'helping-hand'],
+    note: 'Prankster Tailwind and priority Encore. Locks opponents into a move they can\'t afford to spam.',
+  },
+  {
+    name: 'arcanine',
+    types: ['fire'],
+    role: 'Intimidate pivot',
+    keyMoves: ['extreme-speed', 'flare-blitz', 'will-o-wisp', 'roar'],
+    note: 'Intimidate on entry, then pivots out to chain Intimidates. Extreme Speed provides reliable priority.',
+  },
+
+  // ── Physical sweepers ─────────────────────────────────────────────────────
+  {
+    name: 'garchomp',
+    types: ['dragon', 'ground'],
+    role: 'Physical sweeper',
+    keyMoves: ['earthquake', 'dragon-claw', 'rock-slide', 'protect'],
+    note: 'Fast and hits hard. Earthquake in doubles hits both opponents; Rock Slide has a flinch chance. Weak to Ice and Fairy.',
+  },
+  {
+    name: 'landorus-therian',
+    types: ['ground', 'flying'],
+    role: 'Intimidate + spread',
+    keyMoves: ['earthquake', 'rock-slide', 'u-turn', 'protect'],
+    note: 'Intimidate drops physical attackers. Earthquake + Rock Slide spread combination is one of the best in doubles.',
+  },
+  {
+    name: 'urshifu-single-strike',
+    types: ['fighting', 'dark'],
+    role: 'Wicked Blow sweeper',
+    keyMoves: ['wicked-blow', 'sucker-punch', 'close-combat', 'protect'],
+    note: 'Wicked Blow always crits and bypasses Protect. Very hard to wall. Weak to Fairy and Flying.',
+  },
+  {
+    name: 'urshifu-rapid-strike',
+    types: ['fighting', 'water'],
+    role: 'Surging Strikes sweeper',
+    keyMoves: ['surging-strikes', 'aqua-jet', 'close-combat', 'protect'],
+    note: 'Surging Strikes hits 3 times and always crits, breaking through Focus Sash and Sturdy.',
+  },
+  {
+    name: 'annihilape',
+    types: ['fighting', 'ghost'],
+    role: 'Rage Fist sweeper',
+    keyMoves: ['rage-fist', 'close-combat', 'shadow-sneak', 'drain-punch'],
+    note: 'Rage Fist doubles in power each time Annihilape is hit. Hard to stop once it starts stacking. Only weak to Ghost, Flying, Psychic, Fairy.',
+  },
+  {
+    name: 'kingambit',
+    types: ['dark', 'steel'],
+    role: 'Late-game sweeper',
+    keyMoves: ['kowtow-cleave', 'sucker-punch', 'iron-head', 'swords-dance'],
+    note: 'Supreme Overlord gains power for each teammate that fainted. Kowtow Cleave never misses. Devastating in end-game.',
+  },
+  {
+    name: 'dragonite',
+    types: ['dragon', 'flying'],
+    role: 'Multiscale attacker',
+    keyMoves: ['extreme-speed', 'dragon-claw', 'fire-punch', 'protect'],
+    note: 'Multiscale halves damage from full HP. Extreme Speed provides priority. Can be very hard to one-shot if HP is intact.',
+  },
+  {
+    name: 'chien-pao',
+    types: ['dark', 'ice'],
+    role: 'Fast physical sweeper',
+    keyMoves: ['kowtow-cleave', 'icicle-crash', 'sacred-sword', 'protect'],
+    note: 'Very fast and powerful physical attacker. Sword of Ruin drops opponents\' Defense. Strong against Dragon teams.',
+  },
+  {
+    name: 'iron-hands',
+    types: ['fighting', 'electric'],
+    role: 'Bulky physical attacker',
+    keyMoves: ['close-combat', 'wild-charge', 'drain-punch', 'fake-out'],
+    note: 'Massive HP and Attack. Quark Drive boosts Attack in Electric Terrain. Fake Out support on top of raw power.',
+  },
+  {
+    name: 'ursaluna',
+    types: ['ground', 'normal'],
+    role: 'Slow power attacker',
+    keyMoves: ['headlong-rush', 'facade', 'earthquake', 'protect'],
+    note: 'Enormous Attack stat. Guts ignores the Attack drop from burns. Used in Trick Room or with speed control.',
+  },
+
+  // ── Special sweepers ──────────────────────────────────────────────────────
+  {
+    name: 'flutter-mane',
+    types: ['ghost', 'fairy'],
+    role: 'Fastest special attacker',
+    keyMoves: ['moonblast', 'shadow-ball', 'dazzling-gleam', 'protect'],
+    note: 'Highest combined Speed + Sp. Atk in the game. Protosynthesis boosts it further in sun. Frail but devastating.',
+  },
+  {
+    name: 'chi-yu',
+    types: ['fire', 'dark'],
+    role: 'Special fire attacker',
+    keyMoves: ['heat-wave', 'dark-pulse', 'overheat', 'protect'],
+    note: 'Beads of Ruin drops opponents\' Sp. Def, making the whole team hit harder. Overheat is one of the strongest special moves.',
+  },
+  {
+    name: 'gholdengo',
+    types: ['steel', 'ghost'],
+    role: 'Good as Gold attacker',
+    keyMoves: ['make-it-rain', 'shadow-ball', 'thunderbolt', 'protect'],
+    note: 'Good as Gold blocks all status moves aimed at it, including Spore, Thunder Wave, and Encore. Hard to disrupt.',
+  },
+  {
+    name: 'gardevoir',
+    types: ['psychic', 'fairy'],
+    role: 'Special attacker + support',
+    keyMoves: ['moonblast', 'psychic', 'trick-room', 'helping-hand'],
+    note: 'Strong Fairy STAB threatens Dragon and Dark teams. Can set Trick Room while threatening damage.',
+  },
+  {
+    name: 'iron-bundle',
+    types: ['ice', 'water'],
+    role: 'Fast speed control',
+    keyMoves: ['icy-wind', 'hydro-pump', 'freeze-dry', 'protect'],
+    note: 'Extremely fast. Icy Wind drops the whole opposing team\'s Speed every turn. Counters Tailwind by making it irrelevant.',
+  },
+
+  // ── Bulk + walls ──────────────────────────────────────────────────────────
+  {
+    name: 'dondozo',
+    types: ['water'],
+    role: 'Physical wall',
+    keyMoves: ['order-up', 'wave-crash', 'protect', 'yawn'],
+    note: 'Highest HP + Defense combination of non-legendary Pokemon. Tatsugiri can command it for free stat boosts. Very hard to KO physically.',
+  },
+  {
+    name: 'tyranitar',
+    types: ['rock', 'dark'],
+    role: 'Sand setter',
+    keyMoves: ['rock-slide', 'crunch', 'protect', 'stealth-rock'],
+    note: 'Sets Sandstorm on entry, slowly wearing down non-Rock/Steel/Ground Pokemon. Rock Slide flinch chance in doubles.',
+  },
+  {
+    name: 'gastrodon',
+    types: ['water', 'ground'],
+    role: 'Water absorb wall',
+    keyMoves: ['scald', 'earth-power', 'recover', 'protect'],
+    note: 'Absorbs all Water moves aimed at it with Water Absorb, turning the opponent\'s coverage move into free recovery.',
+  },
+
+  // ── Restricted legendaries ────────────────────────────────────────────────
+  {
+    name: 'koraidon',
+    types: ['fighting', 'dragon'],
+    role: 'Sun setter + sweeper',
+    keyMoves: ['collision-course', 'flare-blitz', 'dragon-claw', 'protect'],
+    note: '[Restricted] Sets sun on entry (Orichalcum Pulse). Collision Course is a Fighting move that does extra damage when it\'s super effective.',
+  },
+  {
+    name: 'miraidon',
+    types: ['electric', 'dragon'],
+    role: 'Electric Terrain setter + sweeper',
+    keyMoves: ['electro-drift', 'draco-meteor', 'volt-switch', 'protect'],
+    note: '[Restricted] Sets Electric Terrain on entry (Hadron Engine), boosting Electric attacks. Electro Drift is extra strong when super effective.',
+  },
+  {
+    name: 'zacian-crowned',
+    types: ['fairy', 'steel'],
+    role: 'Top physical attacker',
+    keyMoves: ['behemoth-blade', 'play-rough', 'close-combat', 'protect'],
+    note: '[Restricted] Intrepid Sword raises Attack on entry. Behemoth Blade always critical hits. Best physical attacker in the format.',
+  },
+  {
+    name: 'kyogre',
+    types: ['water'],
+    role: 'Rain setter + special attacker',
+    keyMoves: ['origin-pulse', 'water-spout', 'thunder', 'protect'],
+    note: '[Restricted] Drizzle sets permanent rain. Origin Pulse and Water Spout are devastatingly strong. Thunder never misses in rain.',
+  },
+  {
+    name: 'groudon',
+    types: ['ground'],
+    role: 'Sun setter + spread attacker',
+    keyMoves: ['precipice-blades', 'eruption', 'rock-slide', 'protect'],
+    note: '[Restricted] Drought sets permanent sun. Eruption deals massive spread damage at high HP. Precipice Blades is a wide-hitting Ground move.',
+  },
+  {
+    name: 'calyrex-shadow',
+    types: ['psychic', 'ghost'],
+    role: 'Fastest special sweeper',
+    keyMoves: ['astral-barrage', 'psyshock', 'nasty-plot', 'protect'],
+    note: '[Restricted] Highest base Speed in the game combined with very high Sp. Atk. Astral-Barrage hits both opponents. Almost nothing outspeeds it.',
+  },
+  {
+    name: 'calyrex-ice',
+    types: ['psychic', 'ice'],
+    role: 'Trick Room physical sweeper',
+    keyMoves: ['glacial-lance', 'high-horsepower', 'close-combat', 'protect'],
+    note: '[Restricted] Very slow but hits incredibly hard. Glacial Lance is a powerful spread move. Used under Trick Room to sweep.',
+  },
+]
