@@ -1,5 +1,6 @@
 import { getDefensiveChart, getOffensiveMultiplier, allTypes } from './typeChart'
 import { getMoveType } from './moveTypes'
+import { META_THREATS } from './metaThreats'
 
 const PRIORITY_MOVES = new Set([
   'quick-attack', 'extreme-speed', 'mach-punch', 'bullet-punch',
@@ -256,6 +257,30 @@ export function suggestMoves(slot, teamCoverage) {
     .filter(s => { if (seen.has(s.moveType)) return false; seen.add(s.moveType); return true })
     .sort((a, b) => b.coversGaps.length - a.coversGaps.length)
     .slice(0, 5)
+}
+
+// --- Meta threat matchup ---
+
+export function analyzeMetaThreats(team) {
+  const filled = team.filter(Boolean)
+  if (!filled.length) return []
+
+  const weaknesses = analyzeDefensiveWeaknesses(team)
+  // Types where 2+ Pokemon are weak
+  const weakTypes = new Set(weaknesses.filter(w => w.threatened >= 2).map(w => w.type))
+
+  return META_THREATS
+    .map(threat => {
+      const attackTypes = new Set([
+        ...threat.types,
+        ...threat.keyMoves.map(m => getMoveType(m)).filter(Boolean),
+      ])
+      const exploits = [...attackTypes].filter(t => weakTypes.has(t))
+      return { ...threat, exploits }
+    })
+    .filter(t => t.exploits.length > 0)
+    .sort((a, b) => b.exploits.length - a.exploits.length)
+    .slice(0, 8)
 }
 
 function cap(s) {

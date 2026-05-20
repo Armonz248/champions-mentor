@@ -61,6 +61,14 @@ git push -u origin feature/your-feature
 gh pr create
 ```
 
+## Deployment (Vercel)
+
+- `npm run dev` — Vite only (no API routes; AI Coach will error locally)
+- `npm run dev:full` — `vercel dev` (runs Vite + API routes; requires `vercel link` once)
+- Deploy: push to GitHub → Vercel auto-deploys on merge to master
+- Set `GEMINI_API_KEY` in Vercel dashboard → Settings → Environment Variables
+- `GEMINI_API_KEY` is server-side only — never use `VITE_` prefix
+
 ## Session startup
 
 1. Read `HANDOFF.md` for current state
